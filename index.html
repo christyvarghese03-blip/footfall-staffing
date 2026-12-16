@@ -83,7 +83,7 @@
   <p class="src">Data: Dublin City Council Pedestrian Footfall (data.gov.ie, CC BY 4.0) · Met Éireann historical data, Dublin Airport (CC BY 4.0) · Weather forecast by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).</p>
 </main>
 <script>
-const WORKER_URL = "PASTE_YOUR_WORKER_URL_HERE";
+const WORKER_URL = "https://footfall-brain.christyvarghese03.workers.dev";
 const $ = id => document.getElementById(id);
 document.querySelectorAll("button[data-q]").forEach(b => b.onclick = () => { $("q").value = b.dataset.q; ask(); });
 $("ask").onclick = ask;
