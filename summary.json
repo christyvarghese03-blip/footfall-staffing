@@ -1,0 +1,448 @@
+{
+ "generated": "2026-12-16",
+ "source": {
+  "footfall": "Pedestrian Footfall DCC, Dublin City Council/NTA, data.gov.ie, CC BY 4.0",
+  "weather_history": "Met Éireann hourly data, station 532 Dublin Airport, CC BY 4.0",
+  "core_period": "2022-01-01 to 2025-12-31 (cleaned store-days)",
+  "hourly_rows_after_cleaning": 470919
+ },
+ "metric": "trading-hours footfall index = store-day footfall 10:00-18:59 / that store's median trading-hours day in the same year",
+ "thresholds": {
+  "extra_if_expected_index_at_least": 1.15,
+  "none_if_expected_index_below": 0.86,
+  "rain_bands_mm_10_to_19h": {
+   "dry": "<0.2",
+   "light": "0.2-2",
+   "moderate": "2-5",
+   "heavy": ">=5"
+  }
+ },
+ "pool_hours": 40,
+ "stores": {
+  "grafton": {
+   "name": "Grafton Street",
+   "counter_2025": "Grafton Street/CompuB",
+   "segment": "steady_mixed",
+   "typical_trading_footfall_2025": 20190,
+   "dow_index": {
+    "mon": 1.003,
+    "tue": 1.013,
+    "wed": 1.014,
+    "thu": 0.986,
+    "fri": 1.009,
+    "sat": 0.975,
+    "sun": 0.991
+   },
+   "month_index": {
+    "1": 0.928,
+    "2": 1.08,
+    "3": 1.02,
+    "4": 1.12,
+    "5": 1.2,
+    "6": 1.144,
+    "7": 0.983,
+    "8": 0.867,
+    "9": 0.845,
+    "10": 0.89,
+    "11": 0.966,
+    "12": 1.245
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 1.004,
+    "moderate": 1.002,
+    "heavy": 0.917
+   },
+   "rain_days_heavy_n": 64,
+   "december_saturday_index": 1.3,
+   "p25_index": 0.813,
+   "p75_index": 1.253,
+   "median_trading_by_year": {
+    "2019": 28032,
+    "2020": 18568,
+    "2021": 11193,
+    "2022": 22179,
+    "2023": 29485,
+    "2024": 37529,
+    "2025": 20190,
+    "2026": 25418
+   },
+   "backtest_mae_model": 0.244
+  },
+  "mary": {
+   "name": "Mary Street",
+   "counter_2025": "Mary st/Jervis st",
+   "segment": "weekend_shopping",
+   "typical_trading_footfall_2025": 8126,
+   "dow_index": {
+    "mon": 0.957,
+    "tue": 0.95,
+    "wed": 0.945,
+    "thu": 0.975,
+    "fri": 1.036,
+    "sat": 1.193,
+    "sun": 1.002
+   },
+   "month_index": {
+    "1": 1.12,
+    "2": 1.079,
+    "3": 1.213,
+    "4": 1.165,
+    "5": 1.053,
+    "6": 0.944,
+    "7": 0.879,
+    "8": 0.836,
+    "9": 0.893,
+    "10": 0.907,
+    "11": 1.059,
+    "12": 1.072
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 0.977,
+    "moderate": 0.943,
+    "heavy": 0.811
+   },
+   "rain_days_heavy_n": 68,
+   "december_saturday_index": 1.2,
+   "p25_index": 0.838,
+   "p75_index": 1.226,
+   "median_trading_by_year": {
+    "2019": 4286,
+    "2020": 2335,
+    "2021": 15418,
+    "2022": 12253,
+    "2023": 8149,
+    "2024": 9148,
+    "2025": 8126,
+    "2026": 6924
+   },
+   "backtest_mae_model": 0.141
+  },
+  "capel": {
+   "name": "Capel Street",
+   "counter_2025": "Capel st/Mary street",
+   "segment": "weekend_shopping",
+   "typical_trading_footfall_2025": 10348,
+   "dow_index": {
+    "mon": 0.947,
+    "tue": 0.928,
+    "wed": 0.941,
+    "thu": 0.972,
+    "fri": 1.031,
+    "sat": 1.23,
+    "sun": 0.949
+   },
+   "month_index": {
+    "1": 1.081,
+    "2": 1.17,
+    "3": 1.053,
+    "4": 0.987,
+    "5": 0.83,
+    "6": 0.823,
+    "7": 0.903,
+    "8": 0.912,
+    "9": 1.075,
+    "10": 1.149,
+    "11": 1.154,
+    "12": 1.154
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 1.009,
+    "moderate": 1.014,
+    "heavy": 1.003
+   },
+   "rain_days_heavy_n": 68,
+   "december_saturday_index": 1.51,
+   "p25_index": 0.806,
+   "p75_index": 1.283,
+   "median_trading_by_year": {
+    "2019": 4010,
+    "2020": 2432,
+    "2021": 16312,
+    "2022": 22995,
+    "2023": 17382,
+    "2024": 8933,
+    "2025": 10348,
+    "2026": 16917
+   },
+   "backtest_mae_model": 0.255
+  },
+  "oconnell": {
+   "name": "Upper O'Connell Street",
+   "counter_2025": "O'Connell St/Parnell St/AIB",
+   "segment": "steady_mixed",
+   "typical_trading_footfall_2025": 9637,
+   "dow_index": {
+    "mon": 0.987,
+    "tue": 0.993,
+    "wed": 0.988,
+    "thu": 1.019,
+    "fri": 1.028,
+    "sat": 1.048,
+    "sun": 0.91
+   },
+   "month_index": {
+    "1": 0.887,
+    "2": 0.972,
+    "3": 0.987,
+    "4": 1.001,
+    "5": 1.01,
+    "6": 1.002,
+    "7": 1.014,
+    "8": 1.011,
+    "9": 1.009,
+    "10": 1.044,
+    "11": 1.011,
+    "12": 0.993
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 0.991,
+    "moderate": 0.953,
+    "heavy": 0.888
+   },
+   "rain_days_heavy_n": 60,
+   "december_saturday_index": 1.07,
+   "p25_index": 0.94,
+   "p75_index": 1.041,
+   "median_trading_by_year": {
+    "2019": 11936,
+    "2020": 6580,
+    "2021": 6844,
+    "2022": 9162,
+    "2023": 9498,
+    "2024": 9573,
+    "2025": 9637,
+    "2026": 9565
+   },
+   "backtest_mae_model": 0.061
+  },
+  "talbot": {
+   "name": "Talbot Street",
+   "counter_2025": "Talbot st/Murrays Pharmacy",
+   "segment": "weekday_commuter",
+   "typical_trading_footfall_2025": 6767,
+   "dow_index": {
+    "mon": 0.977,
+    "tue": 1.032,
+    "wed": 1.067,
+    "thu": 1.045,
+    "fri": 1.017,
+    "sat": 0.924,
+    "sun": 0.816
+   },
+   "month_index": {
+    "1": 0.939,
+    "2": 0.977,
+    "3": 0.959,
+    "4": 1.11,
+    "5": 1.253,
+    "6": 1.445,
+    "7": 1.106,
+    "8": 0.93,
+    "9": 0.99,
+    "10": 1.089,
+    "11": 0.88,
+    "12": 0.861
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 0.99,
+    "moderate": 0.964,
+    "heavy": 0.852
+   },
+   "rain_days_heavy_n": 41,
+   "december_saturday_index": 0.77,
+   "p25_index": 0.838,
+   "p75_index": 1.149,
+   "median_trading_by_year": {
+    "2019": 9646,
+    "2020": 7996,
+    "2021": 4483,
+    "2022": 24293,
+    "2023": 14546,
+    "2024": 6868,
+    "2025": 6767,
+    "2026": 7155
+   },
+   "backtest_mae_model": 0.145
+  },
+  "collegegreen": {
+   "name": "College Green",
+   "counter_2025": "College Green/Church Lane",
+   "segment": "weekend_shopping",
+   "typical_trading_footfall_2025": 10058,
+   "dow_index": {
+    "mon": 0.944,
+    "tue": 0.99,
+    "wed": 0.994,
+    "thu": 1.049,
+    "fri": 1.066,
+    "sat": 1.12,
+    "sun": 0.901
+   },
+   "month_index": {
+    "1": 0.824,
+    "2": 0.95,
+    "3": 1.012,
+    "4": 1.024,
+    "5": 1.0,
+    "6": 0.95,
+    "7": 0.973,
+    "8": 1.016,
+    "9": 1.053,
+    "10": 1.083,
+    "11": 1.043,
+    "12": 0.985
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 0.967,
+    "moderate": 0.881,
+    "heavy": 0.801
+   },
+   "rain_days_heavy_n": 60,
+   "december_saturday_index": 1.13,
+   "p25_index": 0.889,
+   "p75_index": 1.109,
+   "median_trading_by_year": {
+    "2019": 13151,
+    "2020": 4192,
+    "2021": 5609,
+    "2022": 11118,
+    "2023": 12012,
+    "2024": 12722,
+    "2025": 10058,
+    "2026": 8776
+   },
+   "backtest_mae_model": 0.179
+  },
+  "westmoreland": {
+   "name": "Westmoreland Street",
+   "counter_2025": "Westmoreland Street West/Carrolls",
+   "segment": "weekend_shopping",
+   "typical_trading_footfall_2025": 11155,
+   "dow_index": {
+    "mon": 0.941,
+    "tue": 0.968,
+    "wed": 0.986,
+    "thu": 1.011,
+    "fri": 1.009,
+    "sat": 1.179,
+    "sun": 0.985
+   },
+   "month_index": {
+    "1": 0.932,
+    "2": 1.025,
+    "3": 1.056,
+    "4": 1.039,
+    "5": 1.023,
+    "6": 0.963,
+    "7": 0.986,
+    "8": 1.038,
+    "9": 0.97,
+    "10": 0.942,
+    "11": 0.972,
+    "12": 1.085
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 0.974,
+    "moderate": 0.907,
+    "heavy": 0.811
+   },
+   "rain_days_heavy_n": 43,
+   "december_saturday_index": 1.15,
+   "p25_index": 0.91,
+   "p75_index": 1.108,
+   "median_trading_by_year": {
+    "2019": 12571,
+    "2020": 9393,
+    "2021": 9168,
+    "2022": 13237,
+    "2023": 15593,
+    "2024": 12418,
+    "2025": 11155,
+    "2026": 11006
+   },
+   "backtest_mae_model": 0.18
+  },
+  "dolier": {
+   "name": "D'Olier Street",
+   "counter_2025": "D'olier st/Burgh Quay",
+   "segment": "weekday_commuter",
+   "typical_trading_footfall_2025": 8670,
+   "dow_index": {
+    "mon": 0.962,
+    "tue": 0.995,
+    "wed": 1.037,
+    "thu": 1.039,
+    "fri": 1.04,
+    "sat": 1.012,
+    "sun": 0.868
+   },
+   "month_index": {
+    "1": 1.02,
+    "2": 1.065,
+    "3": 0.97,
+    "4": 1.042,
+    "5": 1.007,
+    "6": 0.96,
+    "7": 0.914,
+    "8": 0.942,
+    "9": 1.029,
+    "10": 1.099,
+    "11": 1.118,
+    "12": 0.97
+   },
+   "rain_factor": {
+    "dry": 1.0,
+    "light": 0.975,
+    "moderate": 1.0,
+    "heavy": 1.043
+   },
+   "rain_days_heavy_n": 61,
+   "december_saturday_index": 1.01,
+   "p25_index": 0.88,
+   "p75_index": 1.145,
+   "median_trading_by_year": {
+    "2019": 7864,
+    "2020": 7855,
+    "2021": 6792,
+    "2022": 10551,
+    "2023": 11007,
+    "2024": 8475,
+    "2025": 8670,
+    "2026": 8357
+   },
+   "backtest_mae_model": 0.234
+  }
+ },
+ "city_rain_factor": {
+  "dry": 1.0,
+  "light": 0.99,
+  "moderate": 0.956,
+  "heavy": 0.881
+ },
+ "share_of_days_by_rain_band": {
+  "dry": 0.663,
+  "light": 0.218,
+  "moderate": 0.073,
+  "heavy": 0.047
+ },
+ "backtest_2026": {
+  "holdout_store_days": 2135,
+  "MAE_model": 0.176,
+  "MAE_naive_flat": 0.19,
+  "level_agreement_%": 53.1,
+  "extra_precision_%": 87.2
+ },
+ "limits": [
+  "Street footfall is passers-by at a council counter, not shoppers in our store.",
+  "Counters are recalibrated or replaced between years, so compare within a store-year, not raw totals.",
+  "Weather history is Dublin Airport, about 9 km north of the city centre.",
+  "On the 2026 hold-out the model beats a flat 'normal day' guess only modestly (MAE 0.176 vs 0.190)."
+ ]
+}

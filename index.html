@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footfall Staffing — Dublin city-centre stores</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#dfe3e8; --bg:#f6f7f9; --card:#fff; --accent:#0b5cad;
+          --extra:#1a7f45; --std:#8a6d00; --none:#9aa3ad; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--ink); color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:20px; } header p { margin:4px 0 0; color:#c9d1db; font-size:13px; }
+  main { max-width:1150px; margin:0 auto; padding:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .warn { background:#fff7e0; border-color:#f0d78c; font-size:14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  textarea { width:100%; min-height:62px; padding:10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 14px; font:inherit; cursor:pointer; }
+  button.ghost { background:#e8f0f9; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fbfcfd; }
+  .kpi b { display:block; font-size:22px; } .kpi span { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child, td.l, th.l { text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  .lvl { font-weight:700; } .Extra { color:var(--extra); } .Standard { color:var(--std); } .None { color:var(--none); }
+  .reh { background:#fff1f0; }
+  .answer { white-space:pre-wrap; }
+  .src { color:var(--muted); font-size:12px; }
+  .scroll { overflow-x:auto; }
+  .badge { display:inline-block; background:#c62828; color:#fff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Footfall Staffing — who gets today's 40 extra floor-staff hours?</h1>
+  <p>For the Head of Operations, a typical 8-store Dublin city-centre retail chain · decision approved by 09:00</p>
+</header>
+<main>
+  <div class="card warn">
+    <b>AI can make mistakes; a person makes the final decision.</b>
+    The stores, staff hours and notes in the Sheet are <b>fictional</b>. Footfall history is real open data
+    (Dublin City Council pedestrian counters, CC BY 4.0) and the weather is a live public forecast (Open-Meteo, CC BY 4.0).
+    Street footfall is passers-by at a council counter, not shoppers in our stores.
+  </div>
+
+  <div class="card">
+    <label for="q"><b>Ask a question</b></label>
+    <textarea id="q">What should we do today? Give the level and reason for each store and how the 40 hours are shared.</textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="ask">Ask</button>
+      <button class="ghost" data-q="What should we do today? Give the level and reason for each store and how the 40 hours are shared.">Today's decision</button>
+      <button class="ghost" data-q="Why is Mary Street at that level today?">Why is Mary Street at that level?</button>
+      <button class="ghost" data-q="Which stores gain most on Saturdays, and which are quieter at weekends?">Saturday pattern (big data)</button>
+      <button class="ghost" data-q="How much does heavy rain change footfall at each store?">Heavy-rain effect (big data)</button>
+      <button class="ghost" data-q="Should we give the Grafton Street manager a pay rise?">Out-of-scope test</button>
+    </div>
+    <p class="src">For a what-if, fill <code>rehearsal_rain_mm</code> or <code>rehearsal_max_extra_hours</code> in the Sheet, wait about a minute for Google to republish, then ask again. Clear them afterwards.</p>
+  </div>
+
+  <div id="status" class="src"></div>
+  <div id="out" style="display:none">
+    <div class="card">
+      <h3 style="margin-top:0">Answer <span id="rehBadge"></span></h3>
+      <div id="answer" class="answer"></div>
+      <p class="src" id="modelLine"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Working — what the code computed</h3>
+      <div class="kpis" id="kpis"></div>
+      <div class="scroll" style="margin-top:12px"><table id="tbl"></table></div>
+      <p class="src">Expected index = day-of-week index × month index × rain factor (rounded to 2 dp). Extra if ≥ <span id="tEx"></span>; None if &lt; <span id="tNo"></span>; otherwise Standard.
+        Indices and rain factors come from the stored summary of 2022–2025 counter data (<a href="summary.json">summary.json</a>). Rows shaded red used a rehearsal value.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Where each number came from</h3>
+      <ul class="src" id="sources"></ul>
+    </div>
+  </div>
+  <p class="src">Data: Dublin City Council Pedestrian Footfall (data.gov.ie, CC BY 4.0) · Met Éireann historical data, Dublin Airport (CC BY 4.0) · Weather forecast by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).</p>
+</main>
+<script>
+const WORKER_URL = "PASTE_YOUR_WORKER_URL_HERE";
+const $ = id => document.getElementById(id);
+document.querySelectorAll("button[data-q]").forEach(b => b.onclick = () => { $("q").value = b.dataset.q; ask(); });
+$("ask").onclick = ask;
+
+async function ask() {
+  const btns = document.querySelectorAll("button"); btns.forEach(b => b.disabled = true);
+  $("status").textContent = "Reading the Sheet, the live forecast and the stored summary, then asking the model…";
+  try {
+    const r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: $("q").value }) });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    render(j); $("status").textContent = "";
+  } catch (e) { $("status").textContent = "Something went wrong: " + e.message; }
+  btns.forEach(b => b.disabled = false);
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function render(j) {
+  $("out").style.display = "block";
+  const c = j.computed, w = j.weather;
+  $("answer").textContent = j.answer;
+  $("rehBadge").innerHTML = c.rehearsal ? '<span class="badge">REHEARSAL — not today\'s real advice</span>' : "";
+  $("modelLine").textContent = `Model: ${j.model}` + (j.usage ? ` · tokens in ${j.usage.input_tokens}, out ${j.usage.output_tokens}` : "");
+  $("tEx").textContent = j.thresholds.extra_if_expected_index_at_least; $("tNo").textContent = j.thresholds.none_if_expected_index_below;
+  const used = c.pool_hours - c.pool_left;
+  $("kpis").innerHTML = [
+    [`${j.today.date} (${j.today.dow})`, `Asked ${j.asked_at_dublin} Dublin time`],
+    [w.ok ? `${w.rain_mm_10_19} mm · ${w.band}` : "unavailable", `Live rain forecast 10:00–18:59 (Open-Meteo)`],
+    [`${used} of ${c.pool_hours} h`, `Extra hours allocated · ${c.pool_left} h left`],
+    [c.rows.filter(r => r.level === "Extra").length + " / " + c.rows.length, "Stores at Extra"],
+  ].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  const rows = [...c.rows].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  $("tbl").innerHTML = `<tr><th class="l">Store</th><th class="l">Segment</th><th>Day idx</th><th>Month idx</th><th>Rain mm</th><th class="l">Rain band</th><th>Rain factor</th>
+    <th>Expected idx</th><th class="l">Level</th><th>Typical day</th><th>Expected today</th><th>Staff h / 1,000</th><th>Max extra</th><th>Requested</th><th>Allocated</th><th>Order</th><th class="l">Notes / rule</th></tr>` +
+    rows.map(r => `<tr class="${String(r.rain_source).startsWith("REHEARSAL") || String(r.max_extra_source).startsWith("REHEARSAL") ? "reh" : ""}">
+      <td>${esc(r.store_name)}</td><td class="l">${esc(r.segment)}</td><td>${r.dow_index}</td><td>${r.month_index}</td>
+      <td title="${esc(r.rain_source)}">${r.rain_mm ?? "–"}</td><td class="l">${esc(r.rain_band)}</td><td>${r.rain_factor}</td>
+      <td><b>${r.expected_index}</b></td><td class="l lvl ${r.level}">${r.level}</td><td>${r.typical_trading_footfall_2025?.toLocaleString()}</td>
+      <td>${r.expected_trading_footfall?.toLocaleString()}</td><td>${r.staff_hours_per_1000}</td>
+      <td title="${esc(r.max_extra_source)}">${r.max_extra_hours}</td><td>${r.requested}</td><td><b>${r.allocated}</b></td><td>${r.order ?? "–"}</td>
+      <td class="l">${esc([r.notes, r.note_rule].filter(Boolean).join(" · "))}</td></tr>`).join("");
+  $("sources").innerHTML = [
+    `Stores, staff hours, notes and rehearsal values: your Google Sheet (published CSV), read at ${j.sheet.read_at_utc} UTC, ${j.sheet.rows} rows.`,
+    w.ok ? `Rain forecast: ${w.source}, fetched ${w.fetched_at_utc} UTC for ${j.today.date}, hours 10:00–18:59 Europe/Dublin. Mean temperature ${w.mean_temp_c} °C.`
+         : `Rain forecast: live source failed (${esc(w.error)}). Policy rule 3: dry factor 1.00 used.`,
+    `Day-of-week, month and rain indices, typical day and thresholds: stored summary generated ${j.summary_generated} from Dublin City Council counters 2022–2025 and Met Éireann station 532 (Dublin Airport).`,
+    `Typical day = store's median footfall 10:00–18:59 in 2025. Expected today = typical day × expected index.`,
+  ].map(s => `<li>${esc(s)}</li>`).join("");
+}
+</script>
+</body>
+</html>
