@@ -105,7 +105,7 @@ function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;",
 function render(j) {
   $("out").style.display = "block";
   const c = j.computed, w = j.weather;
-  $("answer").textContent = j.answer;
+  $("answer").innerHTML = esc(j.answer).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#+\s*/gm, "");
   $("rehBadge").innerHTML = c.rehearsal ? '<span class="badge">REHEARSAL — not today\'s real advice</span>' : "";
   $("modelLine").textContent = `Model: ${j.model}` + (j.usage ? ` · tokens in ${j.usage.input_tokens}, out ${j.usage.output_tokens}` : "");
   $("tEx").textContent = j.thresholds.extra_if_expected_index_at_least; $("tNo").textContent = j.thresholds.none_if_expected_index_below;
